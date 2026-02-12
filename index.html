@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Jergan Planet</title>
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
-    <style>
-        body { margin: 0; padding: 0; }
-        canvas { display: block; margin: auto; background: #a0d8f0; }
-        #customization { position: fixed; top: 10px; left: 10px; }
-        button { margin: 5px; }
-    </style>
+<meta charset="UTF-8">
+<title>Jergan Planet</title>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+<style>
+    body { margin: 0; padding: 0; }
+    canvas { display: block; margin: auto; background: #a0d8f0; }
+    #customization { position: fixed; top: 10px; left: 10px; }
+    button { margin: 5px; }
+</style>
 </head>
 <body>
 
 <div id="customization">
     <button onclick="changeHead()">Change Head</button>
     <button onclick="changeBody()">Change Body</button>
+    <button onclick="changeAccessory()">Change Accessory</button>
 </div>
 
 <script>
@@ -23,73 +24,8 @@ let config = {
     type: Phaser.AUTO,
     width: 800,
     height: 600,
-    scene: {
-        preload: preload,
-        create: create,
-        update: update
-    }
+    physics: { default: 'arcade' },
+    scene: { preload, create, update }
 };
 
-let game = new Phaser.Game(config);
-
-let playerContainer;
-let bodySprite, headSprite, limbsSprite;
-let cursors;
-
-let headIndex = 0;
-let bodyIndex = 0;
-
-function preload() {
-    // Load fixed limbs
-    this.load.image('limbs', 'https://i.imgur.com/4b4G6Vf.png'); // replace with your limbs PNG
-
-    // Load heads
-    this.load.image('head1', 'https://i.imgur.com/5R6v6ZL.png'); // replace with your head PNG
-    this.load.image('head2', 'https://i.imgur.com/jVzPfZ1.png'); 
-
-    // Load bodies
-    this.load.image('body1', 'https://i.imgur.com/1dQ4JmL.png'); 
-    this.load.image('body2', 'https://i.imgur.com/3rA8gQb.png'); 
-}
-
-function create() {
-    // Create a container for the player
-    playerContainer = this.add.container(400, 300);
-
-    // Add fixed limbs
-    limbsSprite = this.add.image(0, 0, 'limbs');
-    playerContainer.add(limbsSprite);
-
-    // Add body
-    bodySprite = this.add.image(0, 0, 'body1');
-    playerContainer.add(bodySprite);
-
-    // Add head
-    headSprite = this.add.image(0, -40, 'head1');
-    playerContainer.add(headSprite);
-
-    // Set up keyboard input
-    cursors = this.input.keyboard.createCursorKeys();
-}
-
-function update() {
-    if(cursors.left.isDown) playerContainer.x -= 5;
-    if(cursors.right.isDown) playerContainer.x += 5;
-    if(cursors.up.isDown) playerContainer.y -= 5;
-    if(cursors.down.isDown) playerContainer.y += 5;
-}
-
-// Customization functions
-function changeHead() {
-    headIndex = (headIndex + 1) % 2; // we have 2 heads
-    headSprite.setTexture('head' + (headIndex + 1));
-}
-
-function changeBody() {
-    bodyIndex = (bodyIndex + 1) % 2; // we have 2 bodies
-    bodySprite.setTexture('body' + (bodyIndex + 1));
-}
-</script>
-
-</body>
-</html>
+let ga
